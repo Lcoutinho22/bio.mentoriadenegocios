@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>AS | Marketing & Mentoria de Carreira</title>
+    <meta name="description" content="Estratégias de posicionamento, vendas e desenvolvimento de carreira. Mentoria especializada.">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- PALETA DE CORES LUXO (PRETO & DOURADO) --- */
+        :root {
+            /* Dourado principal */
+            --primary-gold: #C5A059;  
+            /* Dourado claro para brilhos */
+            --secondary-gold: #E6CFA1; 
+            /* Fundo escuro profundo */
+            --brand-dark: #050505;     
+            /* Cinza chumbo */
+            --brand-gray: #1A1A1A;     
+            
+            --text-main: #F4F4F4; 
+            --text-muted: #A0A0A0; 
+            
+            /* Imagem de fundo: Escritório moderno/Abstrato */
+            --bg-body-img: url('https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2069&auto=format&fit=crop'); 
+            
+            --bg-overlay: rgba(5, 5, 5, 0.92); 
+            --bg-card: rgba(20, 20, 20, 0.85);      
+            --border-glass: rgba(197, 160, 89, 0.3); 
+            --shadow-glass: 0 20px 50px -10px rgba(0, 0, 0, 0.8);
+            
+            --btn-bg: rgba(255, 255, 255, 0.03);
+            --input-bg: rgba(255, 255, 255, 0.05);
+            /* Gradiente Dourado */
+            --brand-gradient: linear-gradient(135deg, var(--primary-gold) 0%, #947336 100%);
+            
+            --font-body: 'Montserrat', sans-serif;
+            --font-title: 'Playfair Display', serif; /* Fonte mais elegante/editorial */
+        }
+
+        /* TEMA CLARO (Opção White & Gold) */
+        body.light-theme {
+            --bg-overlay: rgba(245, 245, 245, 0.95);
+            --bg-card: #FFFFFF;
+            --text-main: #1A1A1A;
+            --text-muted: #555555;
+            --brand-dark: #FFFFFF;
+            --border-glass: rgba(197, 160, 89, 0.4);
+            --btn-bg: rgba(0, 0, 0, 0.03);
+            --input-bg: rgba(0, 0, 0, 0.03);
+        }
+
+        /* --- GERAL --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: var(--font-body); -webkit-tap-highlight-color: transparent; transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); }
+        a { text-decoration: none !important; color: inherit; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-image: var(--bg-body-img); 
+            background-size: cover; background-position: center; background-attachment: fixed;
+            min-height: 100vh; display: flex; justify-content: center; align-items: center;
+            color: var(--text-main); padding: 20px 0; overflow-x: hidden;
+        }
+        body::before {
+            content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg-overlay); z-index: -1; backdrop-filter: blur(5px);
+        }
+
+        /* --- SCROLL REVEAL --- */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* --- CARD PRINCIPAL --- */
+        .glass-card {
+            width: 100%; max-width: 500px;
+            position: relative;
+            background: var(--bg-card); 
+            border: 1px solid var(--border-glass); 
+            box-shadow: var(--shadow-glass);
+            border-radius: 4px; /* Bordas mais retas para ar corporativo */
+            padding: 50px 30px; text-align: center;
+            overflow: hidden; z-index: 1;
+        }
+
+        .theme-toggle {
+            position: absolute; top: 20px; right: 20px;
+            background: transparent; border: 1px solid var(--border-glass);
+            color: var(--primary-gold); width: 35px; height: 35px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10;
+        }
+
+        /* --- HEADER --- */
+        .profile-logo {
+            width: 150px; height: auto; object-fit: contain;
+            margin-bottom: 20px; 
+            /* Se o logo tiver fundo preto, isso ajuda a integrar: */
+            border-radius: 4px;
+        }
+        
+        h1 { font-family: var(--font-title); font-size: 2.2rem; margin-bottom: 5px; color: var(--primary-gold); font-weight: 600; letter-spacing: 0.5px; }
+        h2 { font-family: var(--font-body); font-size: 0.75rem; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 30px; color: var(--text-muted); margin-top: 5px; border-top: 1px solid var(--border-glass); display: inline-block; padding-top: 12px;}
+        
+        .bio-text { font-size: 0.95rem; color: var(--text-muted); max-width: 95%; margin: 0 auto 35px auto; line-height: 1.7; font-weight: 300; }
+        .bio-text strong { color: var(--primary-gold); font-weight: 500; }
+
+        /* --- BOTOES AÇÃO --- */
+        .action-grid { display: grid; grid-template-columns: 1fr; gap: 15px; margin-bottom: 45px; }
+        
+        .btn-action {
+            background: var(--btn-bg); border: 1px solid var(--border-glass); border-radius: 4px; padding: 18px;
+            display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 15px;
+            position: relative; overflow: hidden;
+        }
+        .btn-action::before {
+            content: ''; position: absolute; left: 0; top: 0; height: 100%; width: 4px; background: var(--primary-gold); transition: 0.3s;
+        }
+        .btn-action:hover { background: rgba(197, 160, 89, 0.08); transform: translateX(5px); }
+        .btn-action:hover::before { width: 100%; opacity: 0.1; }
+        .btn-action i { font-size: 1.2rem; color: var(--primary-gold); }
+        .btn-action span { font-size: 0.85rem; font-weight: 500; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-main);}
+
+        /* --- TITULOS DE SEÇÃO --- */
+        .section-header { text-align: center; margin: 50px 0 30px 0; position: relative; }
+        .section-header h3 { 
+            font-family: var(--font-title); font-size: 1.8rem; color: var(--primary-gold); 
+            font-weight: 400; position: relative; display: inline-block; padding-bottom: 10px;
+        }
+        .section-header h3::after {
+            content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+            width: 40px; height: 1px; background: var(--secondary-gold);
+        }
+
+        /* --- CARROSSEL SERVIÇOS --- */
+        .carousel-track-manual { 
+            display: flex; gap: 15px; overflow-x: auto; scroll-behavior: smooth; 
+            padding: 10px 5px 30px 5px; scrollbar-width: none; 
+            justify-content: flex-start; 
+        }
+        .carousel-track-manual::-webkit-scrollbar { display: none; }
+
+        .service-card {
+            width: 180px; min-width: 180px; 
+            height: auto; min-height: 270px;
+            background: var(--btn-bg); border: 1px solid var(--border-glass); 
+            border-radius: 6px; padding: 25px 15px; 
+            text-align: center; flex-shrink: 0;
+            display: flex; flex-direction: column; justify-content: center; gap: 10px;
+            transition: 0.4s;
+        }
+        .service-card:hover { border-color: var(--primary-gold); transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0,0,0,0.5); }
+        
+        .service-icon { font-size: 1.8rem; color: var(--primary-gold); margin-bottom: 5px; }
+        .service-title { font-family: var(--font-title); font-size: 1.2rem; color: var(--text-main); margin-bottom: 0px; line-height: 1.2;}
+        .service-desc { font-size: 0.75rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 10px;}
+        
+        .service-btn {
+            margin-top: auto;
+            background: transparent; border: 1px solid var(--border-glass); color: var(--text-muted);
+            padding: 8px; width: 100%; font-size: 0.65rem; text-transform: uppercase; cursor: pointer; letter-spacing: 1px; border-radius: 4px;
+        }
+        .service-btn:hover { background: rgba(197, 160, 89, 0.1); color: var(--primary-gold); border-color: var(--primary-gold); }
+
+        /* --- FORMULARIO --- */
+        .schedule-form { background: var(--btn-bg); padding: 35px 25px; text-align: left; margin-bottom: 10px; border: 1px solid var(--border-glass); border-radius: 4px; }
+        .form-label { display: block; font-size: 0.65rem; color: var(--primary-gold); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 600;}
+        
+        .form-input, .form-select, textarea.form-input { 
+            width: 100%; padding: 12px; border: 1px solid var(--border-glass); 
+            background: var(--input-bg); color: var(--text-main); outline: none; font-size: 0.9rem; border-radius: 2px;
+        }
+        .form-input:focus, .form-select:focus { border-color: var(--primary-gold); background: rgba(255,255,255,0.05); }
+        textarea.form-input { resize: vertical; min-height: 80px; }
+        
+        .btn-schedule { 
+            width: 100%; background: var(--brand-gradient); color: #000; 
+            padding: 18px; border: none; font-weight: 700; letter-spacing: 1px;
+            text-transform: uppercase; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 25px;
+            border-radius: 2px; transition: 0.3s; box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .btn-schedule:hover { filter: brightness(1.2); transform: scale(1.02); box-shadow: 0 5px 25px rgba(197, 160, 89, 0.3); }
+
+        .sigilo-text {
+            text-align: center; font-size: 0.65rem; color: var(--text-muted); margin-top: 15px; opacity: 0.7;
+        }
+
+        /* --- FOOTER --- */
+        .footer { border-top: 1px solid var(--border-glass); padding-top: 40px; margin-top: 50px; font-size: 0.7rem; color: var(--text-muted); opacity: 0.7; }
+        .social-icons { display: flex; justify-content: center; gap: 25px; margin-bottom: 25px; }
+        .social-icons a { font-size: 1.2rem; color: var(--text-main); transition: 0.3s; }
+        .social-icons a:hover { color: var(--primary-gold); }
+        .coutinho-brand { color: var(--primary-gold); text-decoration: none; font-size: 0.6rem; letter-spacing: 1px; display: block; margin-top: 10px;}
+
+    </style>
+</head>
+<body>
+
+    <div class="glass-card">
+        <button class="theme-toggle" onclick="toggleTheme()"><i class="fas fa-adjust"></i></button>
+
+        <div class="reveal">
+            <img src="logo.png" alt="AS Marketing e Mentoria" class="profile-logo">
+            
+            <h1>AS Branding</h1>
+            <h2>Marketing & Mentoria</h2>
+            
+            <p class="bio-text">
+                Transformo carreiras e negócios através de <strong>estratégia, posicionamento e vendas</strong>. Dê o próximo passo rumo à sua autoridade no mercado.
+            </p>
+
+            <div class="action-grid">
+                <a href="#contato" class="btn-action">
+                    <i class="fab fa-whatsapp"></i> 
+                    <span>Agendar Diagnóstico</span>
+                </a>
+                <a href="#servicos" class="btn-action">
+                    <i class="fas fa-chart-line"></i> 
+                    <span>Soluções</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="reveal">
+            <div class="section-header" id="servicos"><h3>Como Atuo</h3></div>
+            <div class="carousel-container">
+                <div class="carousel-track-manual">
+                    
+                    <div class="service-card">
+                        <i class="fas fa-chess-queen service-icon"></i>
+                        <div class="service-title">Mentoria Carreira</div>
+                        <div class="service-desc">Para profissionais que desejam transição, promoção ou liderança.</div>
+                        <button onclick="falarSobre('Mentoria de Carreira')" class="service-btn">Detalhes</button>
+                    </div>
+
+                    <div class="service-card">
+                        <i class="fas fa-gem service-icon"></i>
+                        <div class="service-title">Branding</div>
+                        <div class="service-desc">Construção de marca pessoal forte e posicionamento de autoridade.</div>
+                        <button onclick="falarSobre('Consultoria de Branding')" class="service-btn">Detalhes</button>
+                    </div>
+
+                    <div class="service-card">
+                        <i class="fas fa-bullhorn service-icon"></i>
+                        <div class="service-title">Marketing</div>
+                        <div class="service-desc">Estratégias digitais para atrair clientes qualificados e vender mais.</div>
+                        <button onclick="falarSobre('Consultoria de Marketing')" class="service-btn">Detalhes</button>
+                    </div>
+                    
+                    <div class="service-card">
+                        <i class="fas fa-users service-icon"></i>
+                        <div class="service-title">Corporativo</div>
+                        <div class="service-desc">Treinamentos e palestras para equipes e líderes de alta performance.</div>
+                        <button onclick="falarSobre('Treinamento Corporativo')" class="service-btn">Detalhes</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="reveal" id="contato">
+            <div class="section-header"><h3>Aplicação</h3></div>
+            <div class="schedule-form">
+                
+                <div class="form-group" style="margin-bottom:15px;">
+                    <label class="form-label">Seu Nome</label>
+                    <input type="text" id="clientName" class="form-input" placeholder="Digite seu nome completo">
+                </div>
+
+                <div class="form-group" style="margin-bottom:15px;">
+                    <label class="form-label">Area Profissional</label>
+                    <input type="text" id="clientPhone" class="form-input" placeholder="(XX) 9XXXX-XXXX">
+                </div>
+
+                <div class="form-group" style="margin-bottom:15px;">
+                    <label class="form-label">Qual seu momento atual?</label>
+                    <select id="momentSelect" class="form-select">
+                        <option value="Iniciando na área">Estou iniciando na área</option>
+                        <option value="Estagnado">Sinto-me estagnado(a)</option>
+                        <option value="Crescimento Acelerado">Busco escalar resultados</option>
+                        <option value="Transição">Estou em transição de carreira</option>
+                    </select>
+                </div>
+
+                <div class="form-group" style="margin-bottom:15px;">
+                    <label class="form-label">Objetivo Principal</label>
+                    <select id="goalSelect" class="form-select">
+                        <option value="Posicionamento/Branding">Melhorar Posicionamento</option>
+                        <option value="Aumentar Vendas">Aumentar Vendas/Clientes</option>
+                        <option value="Liderança">Desenvolver Liderança</option>
+                        <option value="Gestão de Tempo">Gestão e Produtividade</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Resumo do Desafio</label>
+                    <textarea id="challengeInput" class="form-input" placeholder="Conte brevemente o que te impede de avançar hoje..."></textarea>
+                </div>
+
+                <button onclick="enviarMentora()" class="btn-schedule">
+                    <span>Enviar Aplicação</span> <i class="fas fa-paper-plane"></i>
+                </button>
+                
+                <p class="sigilo-text">Entrarei em contato para verificar viabilidade da agenda.</p>
+            </div>
+        </div>
+
+        <footer class="footer reveal">
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fas fa-envelope"></i></a>
+            </div>
+            <p>AS MARKETING & MENTORIA © 2026</p>
+            <p>Todos os direitos reservados.</p>
+            <a href="#" class="coutinho-brand">Design por Coutinho Tech</a>
+        </footer>
+    </div>
+
+    <script>
+        // SCROLL REVEAL (Animação ao rolar)
+        window.addEventListener('load', () => {
+            const reveals = document.querySelectorAll('.reveal');
+            const revealOnScroll = () => {
+                const windowHeight = window.innerHeight;
+                const elementVisible = 50;
+                reveals.forEach((reveal) => {
+                    const elementTop = reveal.getBoundingClientRect().top;
+                    if (elementTop < windowHeight - elementVisible) {
+                        reveal.classList.add('active');
+                    }
+                });
+            };
+            window.addEventListener('scroll', revealOnScroll);
+            revealOnScroll();
+        });
+
+        // THEME TOGGLE (Alternar Claro/Escuro)
+        function toggleTheme() {
+            document.body.classList.toggle('light-theme');
+            const icon = document.querySelector('.theme-toggle i');
+            if(document.body.classList.contains('light-theme')){
+                icon.classList.remove('fa-adjust');
+                icon.classList.add('fa-moon');
+            } else {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-adjust');
+            }
+        }
+
+        // WHATSAPP FUNCTIONS - Script de Vendas
+        function enviarMentora() {
+            const nome = document.getElementById('clientName').value;
+            const fone = document.getElementById('clientPhone').value;
+            const momento = document.getElementById('momentSelect').value;
+            const objetivo = document.getElementById('goalSelect').value;
+            const desafio = document.getElementById('challengeInput').value;
+            
+            if(!nome || !fone) { 
+                alert("Por favor, preencha seu Nome e WhatsApp para contato."); 
+                return; 
+            }
+            
+            // Mensagem formatada para conversão
+            const text = `*Olá! Gostaria de aplicar para a Mentoria.*%0A%0A` +
+                         `👤 *Nome:* ${nome}%0A` +
+                         `📱 *Contato:* ${fone}%0A` +
+                         `📊 *Momento:* ${momento}%0A` +
+                         `🎯 *Objetivo:* ${objetivo}%0A` +
+                         (desafio ? `📝 *Desafio:* ${desafio}%0A%0A` : `%0A`) +
+                         `_Aguardo o retorno sobre os próximos passos._`;
+            
+            // Substitua SEU_NUMERO pelo número real (Ex: 5511999999999)
+            window.open(`https://wa.me/SEU_NUMERO?text=${text}`, '_blank');
+        }
+
+        function falarSobre(assunto) {
+            const text = `Olá! Tenho interesse em saber mais sobre a *${assunto}* e como funciona o processo.`;
+            window.open(`https://wa.me/SEU_NUMERO?text=${text}`, '_blank');
+        }
+    </script>
+</body>
+</html>
